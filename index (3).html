@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shivam | Aspiring Data Analyst – Python & AI/ML Enthusiast</title>
+<meta name="description" content="Portfolio of Shivam, an aspiring data analyst learning Python, SQL, Statistics, Machine Learning and Generative AI through hands-on projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ========== 1. VARIABLES ========== */
+:root{
+  --bg:#0B1120; --slate:#111827; --blue:#3B82F6; --purple:#8B5CF6;
+  --red:#FF3B4E; /* NEW contrast accent */
+  --text:#F9FAFB; --muted:#9CA3AF; --line:rgba(255,255,255,.08);
+  --grad:linear-gradient(90deg,var(--blue),var(--purple) 50%,var(--red));
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --pad:clamp(20px,6vw,88px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.7 var(--body);overflow-x:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(64px,10vw,140px) 0;border-top:1px solid var(--line);position:relative}
+.alt{background:var(--slate)}
+h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.03em}
+h2{font-size:clamp(2.6rem,8vw,6.5rem)}
+.label{font:500 .72rem/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+
+/* ========== 2. BUTTONS ========== */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px 6px 24px;border-radius:999px;
+  font:700 .8rem var(--head);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;
+  background:var(--grad);color:#fff;box-shadow:0 8px 30px -8px rgba(255,59,78,.55),0 0 24px -6px rgba(59,130,246,.6);
+  transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn .ar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;transition:transform .25s}
+.btn:hover .ar{transform:translateX(4px) rotate(-45deg)}
+.btn.out{background:transparent;border-color:rgba(255,255,255,.25);box-shadow:none}
+.btn.out:hover{border-color:var(--red)}
+
+/* ========== 3. HEADER ========== */
+header{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:700 1.3rem var(--head);letter-spacing:-.02em}
+.logo i{color:var(--red);font-style:normal}
+.links{display:flex;gap:30px}
+.links a{font:500 .74rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 0;border-bottom:2px solid transparent;transition:.2s}
+.links a:hover,.links a.active{color:var(--text);border-color:var(--red)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:.25s}
+#menu{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:0 var(--pad)}
+#menu.open{display:flex}
+#menu a{font:700 clamp(2.4rem,12vw,4rem) var(--head);text-transform:uppercase;letter-spacing:-.03em}
+#menu a:hover{color:var(--red)}
+#menu .x{position:absolute;top:12px;right:var(--pad)}
+.hide-m{display:inline-flex}
+
+/* ========== 4. HERO + 3D SCENE ========== */
+#hero{min-height:calc(100vh - 68px);display:flex;align-items:center;border-top:0;overflow:hidden;
+  background:radial-gradient(60% 50% at 75% 40%,rgba(59,130,246,.18),transparent),radial-gradient(40% 40% at 90% 80%,rgba(255,59,78,.16),transparent),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:24px;position:relative;width:100%}
+.intro{max-width:340px;color:var(--muted);font-size:.95rem;margin-left:auto;text-align:right}
+.name{font-size:clamp(3rem,11vw,9rem);position:relative;z-index:2;margin-top:12px;white-space:nowrap}
+.name small{font-size:.4em;vertical-align:super;color:var(--red)}
+.role{font:700 clamp(1.1rem,3vw,2rem) var(--head);text-transform:uppercase;letter-spacing:-.01em;margin-top:8px;position:relative;z-index:2}
+.tag{color:var(--muted);max-width:480px;margin-top:16px;position:relative;z-index:2}
+.socials{position:absolute;left:0;top:90px;display:flex;flex-direction:column;gap:14px}
+.socials a{font:500 .7rem var(--head);letter-spacing:.12em;color:var(--muted)}
+.socials a:hover{color:var(--red)}
+.stage{position:absolute;right:-2%;top:10%;width:min(620px,70vw);height:min(520px,60vw);perspective:1100px;z-index:1;pointer-events:none}
+/* ↓ PHOTO SWAP: to use your own photo later, delete <div class="stage"> in the hero and add <img src="your-photo.jpg" alt="Shivam"> */
+.world{position:absolute;left:50%;top:68%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(0);animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotateX(-24deg) rotateY(360deg)}}
+.floor{position:absolute;left:-230px;top:-230px;width:460px;height:460px;transform:rotateX(90deg);border-radius:20px;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/46px 46px,rgba(139,92,246,.08);
+  border:1px solid rgba(59,130,246,.4);box-shadow:0 0 80px rgba(59,130,246,.3)}
+.col{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.bar{position:absolute;left:-20px;bottom:0;width:40px;height:var(--h);transform-style:preserve-3d;transform-origin:50% 100%;animation:grow 4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes grow{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.f{position:absolute;width:40px;height:100%;backface-visibility:hidden}
+.f.t{height:40px;top:-20px;transform:rotateX(90deg)}
+.f.a{transform:translateZ(20px)}.f.b{transform:rotateY(180deg) translateZ(20px)}
+.f.c{transform:rotateY(90deg) translateZ(20px)}.f.d{transform:rotateY(-90deg) translateZ(20px)}
+.blue .f{background:linear-gradient(#60a5fa,#2563eb);box-shadow:0 0 24px rgba(59,130,246,.45)}
+.blue .f.t{background:#93c5fd}.blue .f.c,.blue .f.d{filter:brightness(.7)}
+.red .f{background:linear-gradient(#ff6b78,#d61f33);box-shadow:0 0 24px rgba(255,59,78,.45)}
+.red .f.t{background:#ffb0b8}.red .f.c,.red .f.d{filter:brightness(.7)}
+.cube{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:translate3d(0,-250px,0);animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate3d(0,-290px,0)}}
+.cube i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border:2px solid var(--red);background:rgba(255,59,78,.12);backdrop-filter:blur(2px)}
+.cube i:nth-child(1){transform:translateZ(30px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(30px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(30px);border-color:var(--blue);background:rgba(59,130,246,.14)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(30px);border-color:var(--blue);background:rgba(59,130,246,.14)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(30px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(30px)}
+.stamp{position:absolute;left:var(--pad);bottom:36px;width:120px;height:120px;z-index:3}
+.stamp svg{width:100%;height:100%;animation:rot 18s linear infinite}
+.stamp .core{position:absolute;inset:38px;border-radius:50%;background:var(--grad)}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ========== 5. ABOUT ========== */
+.about{display:grid;grid-template-columns:1fr;gap:48px}
+.about-l{position:relative}
+/* 3D layered gradient stack (replaces photo) */
+.stack{margin-top:40px;width:220px;height:220px;perspective:800px}
+.stack div{position:absolute;width:180px;height:180px;border-radius:24px;border:1px solid rgba(255,255,255,.2);transform:rotateX(55deg) rotateZ(-35deg);animation:lift 5s ease-in-out infinite alternate}
+.stack div:nth-child(1){background:rgba(59,130,246,.7);top:90px}
+.stack div:nth-child(2){background:rgba(139,92,246,.65);top:55px;animation-delay:.4s}
+.stack div:nth-child(3){background:rgba(255,59,78,.7);top:20px;animation-delay:.8s}
+@keyframes lift{to{translate:0 -14px}}
+.blocks{display:grid;gap:36px}
+.blk{padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--bg)}
+.blk h3{font-size:1.5rem;margin:10px 0 12px}
+.blk p{color:var(--muted)}
+
+/* ========== 6. TILT CARDS (3D hover) ========== */
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s,border-color .3s;will-change:transform}
+.card{position:relative;background:var(--slate);border:1px solid var(--line);border-radius:26px;padding:28px;overflow:hidden}
+.alt .card{background:var(--bg)}
+.card:hover{border-color:transparent;box-shadow:0 0 0 1px var(--blue),0 18px 50px -12px rgba(255,59,78,.45),0 0 40px -10px rgba(59,130,246,.6)}
+.ghost{position:absolute;top:6px;right:18px;font:700 5.5rem/1 var(--head);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.18);pointer-events:none;transform:translateZ(30px)}
+.card h3{font-size:1.55rem;margin:46px 0 10px;transform:translateZ(24px)}
+.card p{color:var(--muted);font-size:.98rem}
+.steps{display:flex;gap:6px;margin-top:20px}
+.steps span{flex:1;font:500 .62rem var(--head);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 2px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.steps span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps span.on.r{background:var(--red);border-color:var(--red)}
+.grid5{display:grid;gap:22px;grid-template-columns:1fr;margin-top:56px}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.note{color:var(--muted);max-width:320px;font-size:.95rem}
+
+/* ========== 7. PROJECTS ========== */
+.proj{display:grid;gap:24px;grid-template-columns:1fr;margin-top:56px}
+.cover{height:170px;border-radius:18px;background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(255,59,78,.18));border:1px solid var(--line);margin-bottom:22px;transform:translateZ(30px);display:grid;place-items:center}
+.cover svg{width:86%;height:86%}
+.pnum{font:500 .72rem var(--head);letter-spacing:.12em;color:var(--red)}
+.proj h3{font-size:1.45rem;margin:8px 0 12px}
+.proj h4{font:500 .7rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.8rem;padding:4px 12px;border-radius:999px;border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.1)}
+.proj .btn{margin-top:24px}
+
+/* ========== 8. TESTIMONIAL, CONTACT, FOOTER ========== */
+.slim{margin-top:40px;text-align:center;color:var(--muted)}
+.contact{display:grid;gap:48px;grid-template-columns:1fr;margin-top:48px}
+.contact a.mail{color:var(--blue);border-bottom:1px solid var(--blue)}
+.contact ul{list-style:none;margin-top:20px;display:grid;gap:8px}
+form{background:var(--slate);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px);display:grid;gap:18px;box-shadow:0 30px 80px -30px rgba(59,130,246,.35)}
+label{display:grid;gap:8px}
+input,textarea{width:100%;min-height:48px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:400 1rem var(--body)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--red);outline:none}
+.msg{font-size:.9rem;min-height:1.4em}.msg.err{color:var(--red)}.msg.ok{color:#4ade80}
+.frame{margin-top:0;border:1px solid var(--line);border-radius:28px;padding:clamp(32px,6vw,72px);text-align:center;background:radial-gradient(60% 80% at 20% 0,rgba(59,130,246,.2),transparent),radial-gradient(60% 80% at 90% 100%,rgba(255,59,78,.2),transparent),var(--slate)}
+.frame h2{font-size:clamp(2rem,6vw,4.6rem);margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.cols h5{font:500 .72rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.cols a{display:block;font:500 .72rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.cols a:hover{color:var(--text)}
+.copy{margin-top:48px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* ========== 9. REVEAL ========== */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* ========== 10. RESPONSIVE ========== */
+@media(min-width:480px){.cols{gap:40px}}
+@media(min-width:768px){
+  .grid5{grid-template-columns:repeat(2,1fr)}
+  .grid5 .card:nth-child(even){margin-top:56px}
+  .proj{grid-template-columns:repeat(2,1fr)}
+  .contact{grid-template-columns:1fr 1.1fr}
+}
+@media(min-width:1024px){
+  .about{grid-template-columns:1fr 1.2fr}
+  .blocks .blk:nth-child(2){margin-left:60px}.blocks .blk:nth-child(3){margin-left:20px}
+  .grid5{grid-template-columns:repeat(6,1fr)}
+  .grid5 .card{grid-column:span 2}
+  .grid5 .card:nth-child(4){grid-column:2 / span 2}.grid5 .card:nth-child(5){grid-column:4 / span 2}
+  .grid5 .card:nth-child(even){margin-top:0}
+  .grid5 .card:nth-child(2),.grid5 .card:nth-child(5){margin-top:56px}
+  .proj{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1023px){.links,.hide-m{display:none}.burger{display:block}}
+@media(max-width:767px){
+  .intro{margin:0;text-align:left}.socials{display:none}
+  .stage{position:relative;right:auto;top:auto;width:100%;height:300px;margin-top:16px}
+  .name{white-space:normal}.stamp{width:96px;height:96px;bottom:20px}.stamp .core{inset:30px}
+  .stage{transform:scale(.8)}
+}
+@media(max-width:480px){.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a href="#hero" class="logo" aria-label="Shivam – home">SHIVAM<i>.</i></a>
+    <nav aria-label="Main"><div class="links">
+      <a href="#hero">Hero</a><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div></nav>
+    <a href="#work" class="btn hide-m">View my work <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-label="Menu">
+  <button class="burger x" id="close" aria-label="Close menu" style="display:block">✕</button>
+  <a href="#hero">Hero</a><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+<!-- ===== HERO ===== -->
+<section id="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <p class="intro">Aspiring Data Analyst building practical projects with Python, SQL and AI.</p>
+    <!-- EDIT: social links below. Replace href="#" with your real URLs -->
+    <div class="socials" aria-label="Social links">
+      <a href="#" title="[Add GitHub URL]">GH</a><a href="#" title="[Add LinkedIn URL]">IN</a><a href="mailto:rathourshivam9634@gmail.com">MAIL</a>
+    </div>
+    <div>
+      <h1 id="h1" class="name"><small>©</small> <span class="grad">SHIV</span>AM</h1>
+      <p class="role">Python &amp; AI/ML Enthusiast</p>
+      <p class="tag">Learning Today. Building Tomorrow. Exploring the World of Data &amp; AI.</p>
+    </div>
+    <!-- 3D data scene: rotating bar chart on a grid floor + floating cube -->
+    <div class="stage" aria-hidden="true">
+      <div class="world">
+        <div class="floor"></div>
+        <div class="col" style="transform:translate3d(-130px,0,-90px)"><div class="bar blue" style="--h:90px;--d:0s"><i class="f a"></i><i class="f b"></i><i class="f c"></i><i class="f d"></i><i class="f t"></i></div></div>
+        <div class="col" style="transform:translate3d(-65px,0,60px)"><div class="bar red" style="--h:150px;--d:-1s"><i class="f a"></i><i class="f b"></i><i class="f c"></i><i class="f d"></i><i class="f t"></i></div></div>
+        <div class="col" style="transform:translate3d(0,0,-60px)"><div class="bar blue" style="--h:210px;--d:-2s"><i class="f a"></i><i class="f b"></i><i class="f c"></i><i class="f d"></i><i class="f t"></i></div></div>
+        <div class="col" style="transform:translate3d(65px,0,70px)"><div class="bar red" style="--h:120px;--d:-.5s"><i class="f a"></i><i class="f b"></i><i class="f c"></i><i class="f d"></i><i class="f t"></i></div></div>
+        <div class="col" style="transform:translate3d(130px,0,-70px)"><div class="bar blue" style="--h:175px;--d:-3s"><i class="f a"></i><i class="f b"></i><i class="f c"></i><i class="f d"></i><i class="f t"></i></div></div>
+        <div class="col" style="transform:translate3d(-10px,0,150px)"><div class="bar red" style="--h:70px;--d:-1.5s"><i class="f a"></i><i class="f b"></i><i class="f c"></i><i class="f d"></i><i class="f t"></i></div></div>
+        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="stamp" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+      <text font-family="Space Grotesk" font-weight="700" font-size="12.5" letter-spacing="3.2" fill="#F9FAFB"><textPath href="#c">DATA - AI - PYTHON - SQL - </textPath></text></svg>
+    <div class="core"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="alt" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div class="about-l rv">
+      <h2 id="h-about">About <span class="grad">me</span></h2>
+      <div class="stack" aria-hidden="true"><div></div><div></div><div></div></div>
+    </div>
+    <div class="blocks">
+      <article class="blk rv"><span class="label">01</span><h3>Who I am</h3><p>I'm an enthusiastic learner exploring the world of data analytics and artificial intelligence, building practical projects and developing skills to solve real-world problems through data.</p></article>
+      <article class="blk rv"><span class="label">02</span><h3>My journey</h3><p>I'm currently building my technical foundation in Python, SQL, Statistics, Data Analytics, and Machine Learning. Although I'm at the beginning of my professional journey, I'm passionate about learning, solving problems, and turning theoretical knowledge into practical solutions. My goal is to grow into a skilled data professional who can create meaningful impact through data-driven thinking.</p></article>
+      <article class="blk rv"><span class="label">03</span><h3>My approach</h3><p>I believe the best way to learn technology is by applying it, which is why I'm continuously working on hands-on projects and experimenting with real-world datasets.</p></article>
+      <a href="#contact" class="btn out rv" style="justify-self:start">Get to know me <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" aria-labelledby="h-skills">
+  <div class="wrap">
+    <h2 id="h-skills" class="rv">What I'm <span class="grad">learning</span></h2>
+    <!-- EDIT: each indicator has 3 steps (Learning / Practicing / Building). Add class "on" to the steps you've reached. -->
+    <div class="grid5">
+      <article class="card tilt rv"><span class="ghost">01</span><h3>Data Analytics</h3><p>Exploring datasets, finding patterns, EDA, communicating insights.</p>
+        <div class="steps"><span class="on">Learning</span><span class="on">Practicing</span><span class="on r">Building</span></div></article>
+      <article class="card tilt rv"><span class="ghost">02</span><h3>Python</h3><p>Fundamentals, data structures, Pandas, NumPy, data visualization.</p>
+        <div class="steps"><span class="on">Learning</span><span class="on">Practicing</span><span class="on r">Building</span></div></article>
+      <article class="card tilt rv"><span class="ghost">03</span><h3>SQL</h3><p>Queries, joins, aggregations, subqueries, database operations.</p>
+        <div class="steps"><span class="on">Learning</span><span class="on">Practicing</span><span>Building</span></div></article>
+      <article class="card tilt rv"><span class="ghost">04</span><h3>Machine Learning</h3><p>Supervised and unsupervised learning, model building, evaluation.</p>
+        <div class="steps"><span class="on">Learning</span><span>Practicing</span><span>Building</span></div></article>
+      <article class="card tilt rv"><span class="ghost">05</span><h3>Generative AI</h3><p>Large language models, prompt engineering, AI-powered applications.</p>
+        <div class="steps"><span class="on">Learning</span><span>Practicing</span><span>Building</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="work" class="alt" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="head-row"><h2 id="h-work" class="rv">Selected <span class="grad">projects</span></h2><p class="note">Beginner projects, more coming.</p></div>
+    <div class="proj">
+      <article class="card tilt rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 200 120"><g stroke="rgba(255,255,255,.15)"><path d="M10 100h180M10 70h180M10 40h180"/></g><rect x="24" y="60" width="22" height="40" rx="4" fill="#3B82F6"/><rect x="58" y="40" width="22" height="60" rx="4" fill="#FF3B4E"/><rect x="92" y="70" width="22" height="30" rx="4" fill="#3B82F6"/><rect x="126" y="25" width="22" height="75" rx="4" fill="#FF3B4E"/><path d="M20 80L70 50 105 62 160 20 186 30" fill="none" stroke="#8B5CF6" stroke-width="3"/></svg></div>
+        <span class="pnum">01</span><h3>Exploratory Data Analysis – Sales Dataset</h3>
+        <h4>What I did</h4><p>Used Python, Pandas and Matplotlib to explore a sample sales dataset, identify trends and understand customer purchasing patterns.</p>
+        <h4>Key learning</h4><div class="chips"><span>Data cleaning</span><span>EDA</span><span>Visualization</span><span>Extracting insights</span></div>
+        <!-- EDIT: replace href="#" with your GitHub project link -->
+        <a href="#" class="btn" title="[GitHub link – add here]">View project <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="label" style="margin-top:12px">[GitHub link – add here]</p></article>
+      <article class="card tilt rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 200 120"><rect x="20" y="16" width="160" height="22" rx="6" fill="#3B82F6"/><g fill="rgba(255,255,255,.14)"><rect x="20" y="46" width="160" height="16" rx="5"/><rect x="20" y="68" width="160" height="16" rx="5"/><rect x="20" y="90" width="160" height="16" rx="5"/></g><rect x="26" y="50" width="40" height="8" rx="4" fill="#FF3B4E"/><rect x="26" y="72" width="70" height="8" rx="4" fill="#8B5CF6"/><rect x="26" y="94" width="52" height="8" rx="4" fill="#FF3B4E"/></svg></div>
+        <span class="pnum">02</span><h3>SQL Business Insights Project</h3>
+        <h4>What I did</h4><p>Practiced SQL queries on a sample business database to analyze revenue, customer activity and product performance.</p>
+        <h4>Key learning</h4><div class="chips"><span>Joins</span><span>GROUP BY</span><span>Aggregate functions</span><span>Subqueries</span><span>Analytical thinking</span></div>
+        <!-- EDIT: replace href="#" with your GitHub project link -->
+        <a href="#" class="btn" title="[GitHub link – add here]">View project <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="label" style="margin-top:12px">[GitHub link – add here]</p></article>
+      <article class="card tilt rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 200 120"><g fill="#3B82F6"><circle cx="30" cy="95" r="5"/><circle cx="55" cy="80" r="5"/><circle cx="80" cy="70" r="5"/><circle cx="105" cy="55" r="5"/></g><g fill="#FF3B4E"><circle cx="130" cy="42" r="5"/><circle cx="155" cy="30" r="5"/><circle cx="175" cy="22" r="5"/><circle cx="95" cy="75" r="5"/></g><path d="M20 100L185 18" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="6 5"/></svg></div>
+        <span class="pnum">03</span><h3>Student Performance Prediction</h3>
+        <h4>What I did</h4><p>Built a beginner-level machine learning project exploring how different factors influence student performance using a sample dataset.</p>
+        <h4>Key learning</h4><div class="chips"><span>Data preprocessing</span><span>Feature selection</span><span>Model training</span><span>Model evaluation</span></div>
+        <!-- EDIT: replace href="#" with your GitHub project link -->
+        <a href="#" class="btn" title="[GitHub link – add here]">View project <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="label" style="margin-top:12px">[GitHub link – add here]</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section aria-labelledby="h-test" style="padding:clamp(48px,7vw,90px) 0">
+  <div class="wrap"><h2 id="h-test" class="label">Testimonials</h2>
+    <!-- EDIT: replace this note with real testimonials once you have genuine feedback -->
+    <div class="card slim rv">Testimonials coming soon. This section will be updated when genuine feedback is available.</div></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="alt" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact" class="rv">Let's build something <span class="grad">with data</span></h2>
+    <div class="contact">
+      <div class="rv"><p>Have a project idea, a question, or feedback on my work? I'd love to hear from you.</p>
+        <ul>
+          <li><span class="label">Email</span><br><a class="mail" href="mailto:rathourshivam9634@gmail.com">rathourshivam9634@gmail.com</a></li>
+          <!-- EDIT: LinkedIn and GitHub URLs -->
+          <li><span class="label">LinkedIn</span><br><a href="#">[Add LinkedIn profile URL]</a></li>
+          <li><span class="label">GitHub</span><br><a href="#">[Add GitHub profile URL]</a></li>
+          <li><span class="label">Portfolio</span><br><a href="#">[Add portfolio URL]</a></li>
+        </ul></div>
+      <form id="form" class="rv" novalidate>
+        <label><span class="label">Full name</span><input id="fn" required autocomplete="name"></label>
+        <label><span class="label">Email address</span><input id="fe" type="email" required autocomplete="email"></label>
+        <label><span class="label">Subject</span><input id="fs" required></label>
+        <label><span class="label">Message</span><textarea id="fm" required></textarea></label>
+        <button class="btn" type="submit">Submit now <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <p class="label" style="text-transform:none;letter-spacing:0;font-size:.82rem">There's no backend: submitting opens your email app with the message filled in.</p>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer style="padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="frame rv"><h2>Learning Today. Building Tomorrow. Exploring the World of <span class="grad">Data &amp; AI.</span></h2>
+      <a href="#contact" class="btn">Contact me <span class="ar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="cols">
+      <div><h5>Navigation</h5><a href="#hero">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+      <div><h5>Focus</h5><a href="#skills">Python</a><a href="#skills">SQL</a><a href="#skills">Machine Learning</a><a href="#skills">Generative AI</a></div>
+      <div><h5>Social</h5><a href="#">GitHub [Add URL]</a><a href="#">LinkedIn [Add URL]</a><a href="mailto:rathourshivam9634@gmail.com">Email</a></div>
+    </div>
+    <p class="copy">© 2026 Shivam. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Mobile menu */
+  var menu=$('#menu'),burger=$('#burger');
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''; if(o)$('#close').focus()}
+  burger.onclick=function(){setMenu(true)};$('#close').onclick=function(){setMenu(false)};
+  $$('#menu a').forEach(function(a){a.onclick=function(){setMenu(false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  /* Scroll progress */
+  var bar=$('#progress');
+  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+  /* Reveal + active nav */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  $$('.rv').forEach(function(el){io.observe(el)});
+  var links=$$('.links a'),secs=['hero','about','work','skills','contact'].map(function(id){return document.getElementById(id)});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){so.observe(s)});
+
+  /* 3D tilt on cards */
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    $$('.tilt').forEach(function(c){
+      c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform='perspective(900px) rotateY('+(x*12)+'deg) rotateX('+(-y*12)+'deg) translateY(-6px)'});
+      c.addEventListener('mouseleave',function(){c.style.transform=''});
+    });
+  }
+
+  /* Contact form -> mailto */
+  $('#form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('#fn').value.trim(),m=$('#fe').value.trim(),s=$('#fs').value.trim(),t=$('#fm').value.trim(),out=$('#msg');
+    if(!n||!m||!s||!t){out.className='msg err';out.textContent='Please fill in every field.';return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){out.className='msg err';out.textContent='Please enter a valid email address.';return}
+    var body='Name: '+n+'\nEmail: '+m+'\n\n'+t;
+    location.href='mailto:rathourshivam9634@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(body);
+    out.className='msg ok';out.textContent='Thanks, '+n+'! Your email app should open now. If it does not, write to rathourshivam9634@gmail.com directly.';
+  });
+})();
+</script>
+</body>
+</html>
